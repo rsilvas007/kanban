@@ -1,0 +1,31 @@
+# fly.toml - Configuração do Backend no Fly.io
+# Será preenchido automaticamente durante o flyctl launch
+# Este arquivo serve como template de referência
+
+app = "projeducador-backend"
+primary_region = "gru"  # São Paulo
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+
+# Variáveis secretas (definir via flyctl secrets set):
+# JWT_SECRET=<sua-chave-secreta>
+# FRONTEND_URL=<url-do-frontend-na-vercel>
+
+[[mounts]]
+  source = "data_volume"
+  destination = "/data"
